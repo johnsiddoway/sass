@@ -15,7 +15,7 @@
         text-size-adjust: none;
     }
 
-    // Block elements: no browser markins.
+    // Block elements: no browser margins.
     // Naming them rather than using *,
     // so popovers and dialogs keep margin: auto
     :where(body, h1, h2, h3, h4, h5, h6, p, dl, dd, figure, blockquote, pre, hr, fieldset, menu, ul, ol) {
@@ -46,12 +46,18 @@
         color: inherit;
     }
 
-    :where(textarea) {
-        resize: vertical;
+    :where(img, picture, svg, video, canvas) {
+        display: block;
+        max-inline-size: 100%;
+        block-size: auto;
     }
 
     :where(table) {
         border-collapse: collapse;
+    }
+
+    :where(textarea) {
+        resize: vertical;
     }
 
     :where([hidden]):not([hidden='until-found']) {
@@ -63,6 +69,7 @@
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
         }
     }
 }
