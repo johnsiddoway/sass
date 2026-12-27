@@ -1,6 +1,8 @@
 // Mostly following the styles from this blog post,
 // as I also want to keep this as un-opinionated as possible.
 // https://keithjgrant.com/posts/2024/01/my-css-resets/
+// Wrapping all rules in :where() so it has zero specificity,
+// which allows anything written in a consuming package wins.
 @mixin reset() {
     *,
     *::before,
@@ -8,51 +10,59 @@
         box-sizing: border-box;
     }
 
-    body {
-        margin: unset;
+    :where(html) {
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
     }
 
-    button,
-    input,
-    optgroup,
-    textarea,
-    select {
+    // Block elements: no browser markins.
+    // Naming them rather than using *,
+    // so popovers and dialogs keep margin: auto
+    :where(body, h1, h2, h3, h4, h5, h6, p, dl, dd, figure, blockquote, pre, hr, fieldset, menu, ul, ol) {
+        margin: 0;
+    }
+
+    // No indent. Bullets stay, unless the list opts out with role="list"
+    :where(ul, ol, menu) {
+        padding: 0;
+    }
+    :where(ul, ol)[role='list'] {
+        list-style: none;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6) {
+        text-wrap: balance;
+    }
+
+    :where(p, li, dd, figcaption) {
+        overflow-wrap: break-word;
+        text-wrap: pretty;
+    }
+
+    :where(button, input, optgroup, select, textarea) {
         margin: 0;
         font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
     }
 
-    img,
-    picture,
-    svg,
-    canvas {
-        display: block;
-        max-inline-size: 100%;
-        block-size: auto;
+    :where(textarea) {
+        resize: vertical;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
+    :where(table) {
+        border-collapse: collapse;
+    }
+
+    :where([hidden]):not([hidden='until-found']) {
+        display: none !important;
+    }
+
+    @media(prefers-reduced-montion: reduce) {
+        *, *::before, *::after {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
             scroll-behavior: auto !important;
         }
-    }
-
-    p,
-    ol,
-    ul,
-    dl {
-        margin-top: 0;
-        margin-bottom: 1rem;
-    }
-
-    ol ol,
-    ul ul,
-    ol ul,
-    ul ol {
-        margin-bottom: 0;
     }
 }
